@@ -1,0 +1,70 @@
+[gd_scene load_steps=7 format=3 uid="uid://boeirgj2fs6qu"]
+
+[ext_resource type="Script" uid="uid://2r5gt5irrwjc" path="res://Scripts/player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://sq2fxgwn7fxw" path="res://UI/crosshairs/White/crosshair001.png" id="2_onrkg"]
+[ext_resource type="PackedScene" uid="uid://baavx7ypgqagw" path="res://Scenes/pistol.tscn" id="3_i3pqv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i3pqv"]
+render_priority = 127
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sh265"]
+material = SubResource("StandardMaterial3D_i3pqv")
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4flbx"]
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("camera", "equipped_gun")]
+script = ExtResource("1_4flbx")
+camera = NodePath("Camera3D")
+equipped_gun = NodePath("Camera3D/Pistol")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_sh265")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_4flbx")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.916201, -0.332947)
+
+[node name="UI" type="Control" parent="Camera3D"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="Camera3D/UI"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_onrkg")
+
+[node name="ScreenColorEffect" type="ColorRect" parent="Camera3D/UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Pistol" parent="Camera3D" instance=ExtResource("3_i3pqv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.633, -0.583, -0.875)
+
+[node name="Slowdown Timer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+ignore_time_scale = true
+
+[connection signal="timeout" from="Slowdown Timer" to="." method="_on_slowdown_timer_timeout"]

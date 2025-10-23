@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3 uid="uid://bsahye01qt11m"]
+
+[ext_resource type="Script" uid="uid://b3qxu0qevlajh" path="res://Scripts/sound_bus.gd" id="1_qdc24"]
+[ext_resource type="AudioStream" uid="uid://dqvsfwbm65qg2" path="res://Sounds/slowmo_begin.ogg" id="2_4mo3c"]
+[ext_resource type="AudioStream" uid="uid://cle2j8taap7p4" path="res://Sounds/slowmo_end.ogg" id="3_bna0c"]
+[ext_resource type="AudioStream" uid="uid://b4ip5uthi6egn" path="res://Sounds/clocktick.ogg" id="4_g0a8n"]
+[ext_resource type="AudioStream" uid="uid://du3pjbbasn4ji" path="res://Sounds/slowdown_hum.ogg" id="5_6mehe"]
+[ext_resource type="AudioStream" uid="uid://c0wupcei87qhq" path="res://Sounds/gunshot_sfx.ogg" id="6_f01v8"]
+[ext_resource type="AudioStream" uid="uid://d21pfh1vqvqbi" path="res://Sounds/ouch_sfx.ogg" id="7_4mo3c"]
+
+[node name="SoundBus" type="Node"]
+script = ExtResource("1_qdc24")
+
+[node name="Slowmo Begin" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_4mo3c")
+volume_db = -5.0
+
+[node name="Slowmo End" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_bna0c")
+volume_db = -5.0
+
+[node name="Clock Tick" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_g0a8n")
+volume_db = -5.0
+
+[node name="Slowdown Hum" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_6mehe")
+volume_db = -5.0
+
+[node name="Pistol Shot" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_f01v8")
+volume_db = -10.0
+max_polyphony = 50
+
+[node name="Ouch" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_4mo3c")
+volume_db = -5.0
+max_polyphony = 50
